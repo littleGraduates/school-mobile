@@ -14,7 +14,7 @@ Stable UI values for the recording:
 
 ## Runner interface
 
-The workflow owns checkout and dependencies. On an Ubuntu runner, install `mariadb-server mariadb-client php-cli php-mysql php-mbstring php-gd`, plus Git and Python 3. Check out `vinodamz/MontessoriTraineeTeacher` **at commit `19c07a772cf12e4d9c36ca4cd8712f31c83b494c`** into a separate source directory. Setup records the exact source HEAD. The scripts in this directory belong to the app checkout, not the MTT checkout. No GitHub or production secrets are needed by this backend.
+The workflow owns checkout and dependencies. On an Ubuntu runner, install `mariadb-server mariadb-client php-cli php-mysql php-mbstring php-gd`, plus Git and Python 3. Check out `littleGraduates/school-platform` **at commit `19c07a772cf12e4d9c36ca4cd8712f31c83b494c`** into a separate source directory. Setup records the exact source HEAD. The scripts in this directory belong to the app checkout, not the MTT checkout. No GitHub or production secrets are needed by this backend.
 
 ```sh
 bash tools/demo_backend/setup.sh "$MTT_SOURCE_DIR" "$RUNNER_TEMP/lg-demo"

@@ -724,6 +724,7 @@ String moduleDescription(String key, bool inApp) => switch (key) {
   'recruitment' => 'Candidates & hiring',
   'wacrm' => 'WhatsApp conversations & leads',
   'n8n' => 'School automations & workflows',
+  'postiz' => 'Plan & schedule social media posts',
   'my_day' => 'Class attendance, assessments & daily work',
   'duties' => 'Assigned checklists & daily responsibilities',
   'my_leave' => 'Your leave balance, applications & history',

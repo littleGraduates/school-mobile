@@ -30,6 +30,7 @@ const schoolGroups = {
     'admin',
     'mcp_admin',
     'n8n',
+    'postiz',
   ],
 };
 

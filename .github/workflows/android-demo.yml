@@ -33,7 +33,7 @@ jobs:
         run: '[[ "$BACKEND_REF" =~ ^[0-9a-f]{40}$ ]]'
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          repository: vinodamz/MontessoriTraineeTeacher
+          repository: littleGraduates/school-platform
           ref: ${{ inputs.backend_ref }}
           path: .demo-mtt
           persist-credentials: false

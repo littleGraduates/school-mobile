@@ -32,7 +32,7 @@ class WebDeploymentTests(unittest.TestCase):
             deployment.deploy()
             clone = api.call_args_list[2]
             self.assertEqual(clone.args, ('VersionControl', 'create'))
-            self.assertEqual(json.loads(clone.kwargs['source_repository']), {'remote_name': 'origin', 'url': 'https://github.com/vinodamz/LittleGraduatesApp.git'})
+            self.assertEqual(json.loads(clone.kwargs['source_repository']), {'remote_name': 'origin', 'url': 'https://github.com/littleGraduates/school-mobile.git'})
 
 
 if __name__ == '__main__':

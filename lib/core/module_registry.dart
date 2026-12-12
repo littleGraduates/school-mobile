@@ -33,6 +33,7 @@ const Map<String, IconData> moduleIcons = {
   'recruitment': Icons.work_rounded,
   'wacrm': Icons.chat_rounded,
   'n8n': Icons.account_tree_rounded,
+  'postiz': Icons.campaign_rounded,
   'my_day': Icons.today_rounded,
   'duties': Icons.fact_check_rounded,
   'my_leave': Icons.event_available_rounded,

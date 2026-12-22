@@ -22,10 +22,17 @@ class _ClassAttendanceScreenState extends State<ClassAttendanceScreen> {
   late TodaySummary _today = widget.initial;
   final Set<int> _saving = {};
   bool _bulk = false;
+  Future<void> _lastSave = Future.value();
 
   TodayApi get _api => TodayApi(context.read<ApiClient>());
 
-  Future<void> _run(Future<TodaySummary?> Function() call) async {
+  /// Saves go out one at a time, in the order they were tapped. Every reply
+  /// carries the whole class, so a late one would otherwise put a child who
+  /// is already saved back to "Not marked".
+  Future<void> _run(Future<TodaySummary?> Function() call) =>
+      _lastSave = _lastSave.then((_) => _save(call));
+
+  Future<void> _save(Future<TodaySummary?> Function() call) async {
     try {
       final next = await call();
       if (mounted && next != null) setState(() => _today = next);

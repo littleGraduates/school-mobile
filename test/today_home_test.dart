@@ -61,6 +61,7 @@ class _Server {
 
   Map<String, dynamic> today;
   final posts = <Map<String, dynamic>>[];
+  final replyDelays = <Duration>[];
 
   Future<http.Response> handle(http.Request req) async {
     final path = req.url.path;
@@ -78,6 +79,7 @@ class _Server {
       ];
       today = {...today, 'class': _classOf(statuses)};
       data = {'today': today};
+      if (replyDelays.isNotEmpty) await Future.delayed(replyDelays.removeAt(0));
     } else if (path.endsWith('/v1/today.php')) {
       data = {'today': today};
     } else if (path.endsWith('me.php')) {
@@ -176,6 +178,32 @@ void main() {
     expect(server.posts.last['op'], 'rest_present');
     expect(find.text('Not marked'), findsNothing);
     expect(find.textContaining('1 absent'), findsOneWidget);
+  });
+
+  testWidgets('quick taps on several children all stay saved', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(390, 1400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final server = _Server(_summary(myClass: _classOf([null, null])));
+    await tester.pumpWidget(_app(server));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mark absent or late'));
+    await tester.pumpAndSettle();
+
+    // The first reply is slower than the second.
+    server.replyDelays.addAll(const [
+      Duration(seconds: 2),
+      Duration(milliseconds: 100),
+    ]);
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Absent').first);
+    await tester.pump();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Late').last);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+
+    expect(server.posts.map((p) => p['student_id']), [1, 2]);
+    expect(find.text('Not marked'), findsNothing);
+    expect(find.textContaining('All saved'), findsOneWidget);
   });
 
   testWidgets('subteacher without a class is offered to cover one', (

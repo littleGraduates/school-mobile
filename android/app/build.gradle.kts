@@ -30,6 +30,7 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["appLabel"] = "Little Graduates"
     }
 
     signingConfigs {
@@ -47,6 +48,14 @@ android {
         release {
             // android/key.properties (gitignored) points at the release keystore.
             signingConfig = signingConfigs.getByName("release")
+        }
+        // `flutter build apk --profile` makes the test app: its own package name,
+        // so it installs beside the Play version. See docs/android-publishing.md.
+        getByName("profile") {
+            applicationIdSuffix = ".test"
+            versionNameSuffix = "-test"
+            manifestPlaceholders["appLabel"] = "LG Test"
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 }

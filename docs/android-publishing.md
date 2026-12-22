@@ -61,6 +61,14 @@ No Console declaration, new signed Android build, or real-device demonstration i
    trips run, so review its permissions carefully. CI does not supply these
    declarations or override Google review.
 
+## Try a build on a phone before releasing
+
+`flutter build apk --profile --target-platform android-arm64` makes **LG Test**
+(`in.thelittlegraduates.app.test`). It installs beside the Play version and does
+not touch its data. It is signed with the builder's Android debug key, so keep
+using the same debug keystore or later test builds will not install over earlier
+ones. It talks to the live school server, so anything saved in it is real.
+
 ## Release to internal testing
 
 Push a tag on a commit already merged into main:
